@@ -1,0 +1,522 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Roadmap — Proyecto Integrador 2026</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0f0f0f;
+    --surface: #181818;
+    --surface2: #222222;
+    --border: rgba(255,255,255,0.07);
+    --text: #f0ede8;
+    --muted: #888;
+    --s3: #f5c842;
+    --s4: #4ecdc4;
+    --s5: #ff6b6b;
+    --s6: #a78bfa;
+    --dani: #f97316;
+    --sara: #ec4899;
+    --juan: #3b82f6;
+    --nikol: #10b981;
+    --majo: #f5c842;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    line-height: 1.6;
+    padding: 48px 32px 80px;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  /* Header */
+  .header { margin-bottom: 52px; }
+  .project-tag {
+    font-family: 'Syne', sans-serif;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    color: var(--muted);
+    text-transform: uppercase;
+    margin-bottom: 12px;
+  }
+  h1 {
+    font-family: 'Syne', sans-serif;
+    font-size: 36px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    line-height: 1.1;
+    margin-bottom: 10px;
+  }
+  h1 span { color: var(--s3); }
+  .header-sub { color: var(--muted); font-size: 14px; font-weight: 300; }
+
+  /* Leyenda equipo */
+  .team-legend {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+    margin-bottom: 48px;
+  }
+  .member {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    padding: 5px 12px 5px 8px;
+    font-size: 12px;
+    font-weight: 500;
+  }
+  .member-dot {
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+
+  /* Sprint */
+  .sprint { margin-bottom: 36px; }
+  .sprint-header {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 18px;
+    padding-bottom: 14px;
+    border-bottom: 1px solid var(--border);
+  }
+  .sprint-number {
+    font-family: 'Syne', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 4px 12px;
+    border-radius: 999px;
+    flex-shrink: 0;
+  }
+  .s3-tag { background: rgba(245,200,66,0.12); color: var(--s3); border: 1px solid rgba(245,200,66,0.25); }
+  .s4-tag { background: rgba(78,205,196,0.12); color: var(--s4); border: 1px solid rgba(78,205,196,0.25); }
+  .s5-tag { background: rgba(255,107,107,0.12); color: var(--s5); border: 1px solid rgba(255,107,107,0.25); }
+  .s6-tag { background: rgba(167,139,250,0.12); color: var(--s6); border: 1px solid rgba(167,139,250,0.25); }
+
+  .sprint-title {
+    font-family: 'Syne', sans-serif;
+    font-size: 18px;
+    font-weight: 700;
+  }
+  .sprint-dates {
+    margin-left: auto;
+    font-size: 12px;
+    color: var(--muted);
+    font-weight: 300;
+    white-space: nowrap;
+  }
+  .sprint-goal {
+    font-size: 13px;
+    color: var(--muted);
+    margin-bottom: 16px;
+    padding-left: 2px;
+    border-left: 2px solid var(--border);
+    padding-left: 12px;
+    font-style: italic;
+  }
+
+  /* Grid de tareas */
+  .tasks-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 10px;
+  }
+  .task {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 14px 16px;
+    position: relative;
+    transition: border-color 0.2s;
+  }
+  .task:hover { border-color: rgba(255,255,255,0.15); }
+  .task-top {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 6px;
+  }
+  .task-name {
+    font-weight: 500;
+    font-size: 13px;
+    line-height: 1.4;
+    flex: 1;
+  }
+  .owner {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    flex-shrink: 0;
+    font-size: 11px;
+    font-weight: 600;
+    padding: 3px 9px;
+    border-radius: 999px;
+    white-space: nowrap;
+  }
+  .owner-dot { width: 6px; height: 6px; border-radius: 50%; }
+
+  .dani-own { background: rgba(249,115,22,0.12); color: var(--dani); }
+  .sara-own { background: rgba(236,72,153,0.12); color: var(--sara); }
+  .juan-own { background: rgba(59,130,246,0.12); color: var(--juan); }
+  .nikol-own { background: rgba(16,185,129,0.12); color: var(--nikol); }
+  .majo-own { background: rgba(245,200,66,0.12); color: var(--majo); }
+
+  .task-desc {
+    font-size: 12px;
+    color: var(--muted);
+    line-height: 1.5;
+  }
+  .task-entregable {
+    margin-top: 8px;
+    font-size: 11px;
+    color: var(--muted);
+    display: flex;
+    align-items: center;
+    gap: 5px;
+  }
+  .task-entregable::before {
+    content: '';
+    display: inline-block;
+    width: 12px; height: 12px;
+    border-radius: 3px;
+    border: 1px solid rgba(255,255,255,0.2);
+    flex-shrink: 0;
+  }
+
+  /* Entregable final del sprint */
+  .sprint-deliverable {
+    margin-top: 16px;
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 12px 16px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 13px;
+  }
+  .sprint-deliverable .label {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--muted);
+    flex-shrink: 0;
+  }
+  .sprint-deliverable .value { font-weight: 500; }
+
+  /* Separador */
+  .divider { height: 1px; background: var(--border); margin: 8px 0 36px; }
+
+  /* Footer */
+  .footer {
+    margin-top: 60px;
+    padding-top: 24px;
+    border-top: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 12px;
+    color: var(--muted);
+  }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="project-tag">Proyecto Integrador 2026-1 · GDO Solar</div>
+  <h1>Roadmap <span>Sprints 3 – 6</span></h1>
+  <div class="header-sub">Semáforo Solar + Onboarding Energético · Reto 2 y conexión con Reto 3</div>
+</div>
+
+<div class="team-legend">
+  <div class="member"><div class="member-dot" style="background:var(--dani)"></div>Dani</div>
+  <div class="member"><div class="member-dot" style="background:var(--sara)"></div>Sara</div>
+  <div class="member"><div class="member-dot" style="background:var(--juan)"></div>Juan</div>
+  <div class="member"><div class="member-dot" style="background:var(--nikol)"></div>Nikol</div>
+  <div class="member"><div class="member-dot" style="background:var(--majo)"></div>Majo</div>
+</div>
+
+<!-- SPRINT 3 -->
+<div class="sprint">
+  <div class="sprint-header">
+    <div class="sprint-number s3-tag">Sprint 3</div>
+    <div class="sprint-title">Definición y validación del concepto</div>
+    <div class="sprint-dates">Semana 8 – 9</div>
+  </div>
+  <div class="sprint-goal">Consolidar la propuesta de valor del Semáforo Solar y el Onboarding, validarla con el cliente y dejar los datos y la lógica definidos antes de prototipar.</div>
+
+  <div class="tasks-grid">
+
+    <div class="task">
+      <div class="task-top">
+        <div class="task-name">Redactar correo a GDO solicitando datos del inversor Livoltek</div>
+        <div class="owner dani-own"><div class="owner-dot" style="background:var(--dani)"></div>Dani</div>
+      </div>
+      <div class="task-desc">Pedir los 6 datos específicos: potencia FV, carga del hogar, SOC, frecuencia de actualización, capacidad instalada e ID por instalación.</div>
+      <div class="task-entregable">Correo enviado + confirmación de respuesta</div>
+    </div>
+
+    <div class="task">
+      <div class="task-top">
+        <div class="task-name">Definir lógica de umbrales del semáforo Verde / Amarillo / Rojo</div>
+        <div class="owner juan-own"><div class="owner-dot" style="background:var(--juan)"></div>Juan</div>
+      </div>
+      <div class="task-desc">Con los datos de la app Livoltek, establecer los umbrales exactos de FV vs Carga vs SOC para cada estado. Documentar la fórmula de decisión.</div>
+      <div class="task-entregable">Documento de lógica del semáforo con umbrales</div>
+    </div>
+
+    <div class="task">
+      <div class="task-top">
+        <div class="task-name">Definir los 9 módulos del onboarding y su contenido</div>
+        <div class="owner sara-own"><div class="owner-dot" style="background:var(--sara)"></div>Sara</div>
+      </div>
+      <div class="task-desc">Días 1–7 originales + módulo de factura + módulo de fallas. Para cada módulo: título, mensaje clave, acción que pide al usuario y dato que usa.</div>
+      <div class="task-entregable">Guión completo de 9 módulos</div>
+    </div>
+
+    <div class="task">
+      <div class="task-top">
+        <div class="task-name">Mapear flujo de factura y pagos en la app</div>
+        <div class="owner nikol-own"><div class="owner-dot" style="background:var(--nikol)"></div>Nikol</div>
+      </div>
+      <div class="task-desc">Diseñar el flujo completo: notificación previa → pantalla de factura → tutorial "cómo leerla" → botón de pago. Incluir los datos que alimentan cada pantalla.</div>
+      <div class="task-entregable">Diagrama de flujo de la sección factura</div>
+    </div>
+
+    <div class="task">
+      <div class="task-top">
+        <div class="task-name">Consolidar benchmark de apps de energía residencial</div>
+        <div class="owner majo-own"><div class="owner-dot" style="background:var(--majo)"></div>Majo</div>
+      </div>
+      <div class="task-desc">Revisar cómo resuelven el semáforo y el onboarding apps como Sense, Emporia, Tesla Energy y la propia app Livoltek. Identificar qué hacen bien y qué gaps existen.</div>
+      <div class="task-entregable">Benchmark visual con 3–5 referencias</div>
+    </div>
+
+  </div>
+
+  <div class="sprint-deliverable">
+    <div class="label">Entrega sprint 3</div>
+    <div class="value">Concepto validado con GDO + lógica del semáforo documentada + guión del onboarding completo</div>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- SPRINT 4 -->
+<div class="sprint">
+  <div class="sprint-header">
+    <div class="sprint-number s4-tag">Sprint 4</div>
+    <div class="sprint-title">Prototipo de baja–media fidelidad</div>
+    <div class="sprint-dates">Semana 10 – 11</div>
+  </div>
+  <div class="sprint-goal">Construir las pantallas clave de la app en Figma o herramienta equivalente. No es el producto final — es lo suficiente para mostrarle al cliente y al mentor cómo se ve y cómo se usa.</div>
+
+  <div class="tasks-grid">
+
+    <div class="task">
+      <div class="task-top">
+        <div class="task-name">Prototipar pantalla del Semáforo Solar (pantalla principal)</div>
+        <div class="owner juan-own"><div class="owner-dot" style="background:var(--juan)"></div>Juan</div>
+      </div>
+      <div class="task-desc">Widget del semáforo en home: color actual, lista de qué SÍ y qué NO usar, tiempo estimado de batería. Los 3 estados (verde, amarillo, rojo) en pantallas separadas.</div>
+      <div class="task-entregable">3 pantallas del semáforo en Figma</div>
+    </div>
+
+    <div class="task">
+      <div class="task-top">
+        <div class="task-name">Prototipar flujo de onboarding días 1–4</div>
+        <div class="owner sara-own"><div class="owner-dot" style="background:var(--sara)"></div>Sara</div>
+      </div>
+      <div class="task-desc">Pantallas del onboarding progresivo: bienvenida + días 1 (batería), 2 (corte de luz), 3 (cómo leer el semáforo), 4 (electrodomésticos).</div>
+      <div class="task-entregable">5 pantallas de onboarding en Figma</div>
+    </div>
+
+    <div class="task">
+      <div class="task-top">
+        <div class="task-name">Prototipar flujo de onboarding días 5–7 + fallas</div>
+        <div class="owner dani-own"><div class="owner-dot" style="background:var(--dani)"></div>Dani</div>
+      </div>
+      <div class="task-desc">Días 5 (ahorro), 6 (sonidos normales), 7 (co-gestor) + pantalla de alerta de falla con botón "contactar soporte".</div>
+      <div class="task-entregable">4 pantallas de onboarding + pantalla de alerta</div>
+    </div>
+
+    <div class="task">
+      <div class="task-top">
+        <div class="task-name">Prototipar sección de factura</div>
+        <div class="owner nikol-own"><div class="owner-dot" style="background:var(--nikol)"></div>Nikol</div>
+      </div>
+      <div class="task-desc">Notificación "pronto llega tu factura" → pantalla de factura con tutorial → botón de pago. Incluir estado "factura pagada" y "factura pendiente".</div>
+      <div class="task-entregable">4 pantallas del módulo factura</div>
+    </div>
+
+    <div class="task">
+      <div class="task-top">
+        <div class="task-name">Crear sistema visual (colores, tipografía, componentes base)</div>
+        <div class="owner majo-own"><div class="owner-dot" style="background:var(--majo)"></div>Majo</div>
+      </div>
+      <div class="task-desc">Definir la identidad visual de la app de GDO: paleta de colores, fuente, iconografía del semáforo, botones y tarjetas. Que sea coherente en todas las pantallas.</div>
+      <div class="task-entregable">Design system básico en Figma (colores + componentes)</div>
+    </div>
+
+  </div>
+
+  <div class="sprint-deliverable">
+    <div class="label">Entrega sprint 4</div>
+    <div class="value">Prototipo navegable en Figma con semáforo + onboarding completo + módulo de factura</div>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- SPRINT 5 -->
+<div class="sprint">
+  <div class="sprint-header">
+    <div class="sprint-number s5-tag">Sprint 5</div>
+    <div class="sprint-title">Testeo con usuarios y refinamiento</div>
+    <div class="sprint-dates">Semana 12 – 13</div>
+  </div>
+  <div class="sprint-goal">Llevar el prototipo a usuarios reales (o al cliente) y recoger feedback accionable. Iterar sobre lo que no funciona antes de la presentación final.</div>
+
+  <div class="tasks-grid">
+
+    <div class="task">
+      <div class="task-top">
+        <div class="task-name">Diseñar guía de testeo y preguntas clave</div>
+        <div class="owner sara-own"><div class="owner-dot" style="background:var(--sara)"></div>Sara</div>
+      </div>
+      <div class="task-desc">Definir las 5–7 tareas que el usuario va a realizar en el prototipo y las preguntas que el equipo va a observar. Foco en: ¿entiende el semáforo sin explicación?, ¿completa el onboarding?</div>
+      <div class="task-entregable">Protocolo de testeo listo para aplicar</div>
+    </div>
+
+    <div class="task">
+      <div class="task-top">
+        <div class="task-name">Ejecutar sesiones de testeo (mínimo 3 usuarios)</div>
+        <div class="owner dani-own"><div class="owner-dot" style="background:var(--dani)"></div>Dani</div>
+      </div>
+      <div class="task-desc">Reclutar 3 usuarios que representen el arquetipo del cliente de GDO. Facilitar las sesiones y registrar lo que dicen, lo que hacen y dónde se confunden.</div>
+      <div class="task-entregable">3 sesiones grabadas o con notas detalladas</div>
+    </div>
+
+    <div class="task">
+      <div class="task-top">
+        <div class="task-name">Sintetizar hallazgos y priorizar cambios</div>
+        <div class="owner nikol-own"><div class="owner-dot" style="background:var(--nikol)"></div>Nikol</div>
+      </div>
+      <div class="task-desc">Agrupar los hallazgos del testeo en patrones. Priorizar qué se corrige antes de la entrega final (crítico vs deseable). Presentar al equipo en máximo 1 página.</div>
+      <div class="task-entregable">Síntesis de hallazgos + lista priorizada de cambios</div>
+    </div>
+
+    <div class="task">
+      <div class="task-top">
+        <div class="task-name">Iterar el prototipo con los cambios priorizados</div>
+        <div class="owner juan-own"><div class="owner-dot" style="background:var(--juan)"></div>Juan</div>
+      </div>
+      <div class="task-desc">Implementar en Figma los cambios críticos detectados en el testeo. No rediseñar todo — solo lo que los usuarios no entendieron o donde se atascaron.</div>
+      <div class="task-entregable">Prototipo v2 actualizado con cambios del testeo</div>
+    </div>
+
+    <div class="task">
+      <div class="task-top">
+        <div class="task-name">Preparar demo interactiva para la presentación final</div>
+        <div class="owner majo-own"><div class="owner-dot" style="background:var(--majo)"></div>Majo</div>
+      </div>
+      <div class="task-desc">Armar el flujo de demo en Figma o en un prototipo web simple (HTML) que muestre el recorrido completo: semáforo → onboarding día 1 → alerta → factura. Guión de 3 minutos.</div>
+      <div class="task-entregable">Demo navegable + guión de presentación</div>
+    </div>
+
+  </div>
+
+  <div class="sprint-deliverable">
+    <div class="label">Entrega sprint 5</div>
+    <div class="value">Prototipo validado con usuarios + síntesis de hallazgos + demo interactiva lista</div>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- SPRINT 6 -->
+<div class="sprint">
+  <div class="sprint-header">
+    <div class="sprint-number s6-tag">Sprint 6</div>
+    <div class="sprint-title">Presentación final y pitch al cliente</div>
+    <div class="sprint-dates">Semana 14 – 15</div>
+  </div>
+  <div class="sprint-goal">Construir y ensayar la presentación que van a hacer ante GDO y los mentores. El objetivo no es explicar qué hicieron — es convencer de que esta solución resuelve el problema real.</div>
+
+  <div class="tasks-grid">
+
+    <div class="task">
+      <div class="task-top">
+        <div class="task-name">Construir el deck de presentación final</div>
+        <div class="owner majo-own"><div class="owner-dot" style="background:var(--majo)"></div>Majo</div>
+      </div>
+      <div class="task-desc">Narrativa: problema → insight de investigación → concepto del semáforo → concepto del onboarding → datos que lo sustentan → prototipo → viabilidad técnica → próximos pasos. Máximo 12 slides.</div>
+      <div class="task-entregable">Deck final listo para presentar</div>
+    </div>
+
+    <div class="task">
+      <div class="task-top">
+        <div class="task-name">Preparar argumentación de viabilidad técnica</div>
+        <div class="owner juan-own"><div class="owner-dot" style="background:var(--juan)"></div>Juan</div>
+      </div>
+      <div class="task-desc">Documentar por qué el semáforo es técnicamente posible con los datos de Livoltek: qué datos existen, cómo se calculan los umbrales, qué necesita GDO para implementarlo.</div>
+      <div class="task-entregable">Sección técnica del deck (2–3 slides)</div>
+    </div>
+
+    <div class="task">
+      <div class="task-top">
+        <div class="task-name">Redactar el caso de negocio y métricas de impacto</div>
+        <div class="owner nikol-own"><div class="owner-dot" style="background:var(--nikol)"></div>Nikol</div>
+      </div>
+      <div class="task-desc">Traducir la solución a valor para GDO: reducción de llamadas de soporte, retención de clientes, diferenciación frente a competencia. Usar los benchmarks de los conceptos (40% menos soporte, 50% más retención).</div>
+      <div class="task-entregable">Slide de impacto y métricas proyectadas</div>
+    </div>
+
+    <div class="task">
+      <div class="task-top">
+        <div class="task-name">Escribir el informe final del proyecto</div>
+        <div class="owner sara-own"><div class="owner-dot" style="background:var(--sara)"></div>Sara</div>
+      </div>
+      <div class="task-desc">Documento académico que recoge todo el proceso: investigación, insights, conceptos explorados, decisiones tomadas, testeo, resultados y aprendizajes del equipo.</div>
+      <div class="task-entregable">Informe final entregado en la plataforma del curso</div>
+    </div>
+
+    <div class="task">
+      <div class="task-top">
+        <div class="task-name">Coordinar ensayos y liderar la presentación</div>
+        <div class="owner dani-own"><div class="owner-dot" style="background:var(--dani)"></div>Dani</div>
+      </div>
+      <div class="task-desc">Organizar mínimo 2 ensayos completos con el equipo. Asignar quién habla en cada sección. Liderar la presentación el día de la entrega y gestionar el tiempo (15 min máximo).</div>
+      <div class="task-entregable">Presentación ejecutada + retroalimentación del cliente</div>
+    </div>
+
+  </div>
+
+  <div class="sprint-deliverable">
+    <div class="label">Entrega sprint 6</div>
+    <div class="value">Pitch final ante GDO y mentores + informe académico entregado</div>
+  </div>
+</div>
+
+<div class="footer">
+  <div>Proyecto Integrador 2026-1 · Reto 2 · GDO Solar</div>
+  <div>Dani · Sara · Juan · Nikol · Majo</div>
+</div>
+
+</body>
+</html>
